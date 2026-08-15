@@ -4,7 +4,7 @@ from huggingface_hub import hf_hub_download
 import joblib
 
 # Download and load the model
-model_path = hf_hub_download(repo_id="Money2277/SuperKart-Sales-Forecast-Predictor/sales_prediction_model", filename="best_sales_prediction_model_v1.joblib")
+model_path = hf_hub_download(repo_id="Money2277/superkart-sales-forecast-model", filename="best_sales_prediction_model_v1.joblib")
 model = joblib.load(model_path)
 
 # Streamlit UI for Sales Prediction
@@ -41,9 +41,9 @@ product_data = pd.DataFrame([{
 
 if st.button("Predict Sales"):
     prediction = model.predict(product_data)[0]
-    sales_prediction = prediction["Predicted Sales"]
     st.subheader("Prediction Result:")
-    st.success(f"The model predicts: **{sales_prediction}**")
+    st.success(f"The model predicts: **{prediction}**")
+
 # if st.button("Predict", type='primary'):
 #     response = requests.post("https://Money2277-RetailSalesPredictor.hf.space/v1/product", json=product_data)
 #     if response.status_code == 200:
