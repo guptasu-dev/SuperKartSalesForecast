@@ -1,10 +1,14 @@
 from huggingface_hub.utils import RepositoryNotFoundError, HfHubHTTPError
 from huggingface_hub import HfApi, create_repo
+from pathlib import Path
 import os
 
 
 repo_id = "Money2277/SuperKart-Sales-Forecast-Predictor"
 repo_type = "dataset"
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_ROOT / "data"
 
 # Initialize API client
 api = HfApi(token=os.getenv("SUPERKARTHF_TOKEN"))
@@ -19,7 +23,7 @@ except RepositoryNotFoundError:
     print(f"Space '{repo_id}' created.")
 
 api.upload_folder(
-    folder_path="/content/superkart_project/data",
+    folder_path=str(DATA_DIR),
     repo_id=repo_id,
     repo_type=repo_type,
 )
