@@ -45,26 +45,3 @@ if st.button("Predict Sales"):
     prediction = model.predict(product_data)[0]
     st.subheader("Prediction Result:")
     st.success(f"The model predicts: **{prediction}**")
-
-# if st.button("Predict", type='primary'):
-#     response = requests.post("https://Money2277-RetailSalesPredictor.hf.space/v1/product", json=product_data)
-#     if response.status_code == 200:
-#         result = response.json()
-#         sales_prediction = result["Predicted Sales"]  # Extract only the value
-#         st.write(f"Based on the information provided, the product with ID {Product_Id} likely to have sales of {sales_prediction}.")
-#     else:
-#         st.error("Error in API request")
-
-# # Batch Prediction
-# st.subheader("Batch Prediction")
-
-# file = st.file_uploader("Upload CSV file", type=["csv"])
-# if file is not None:
-#     if st.button("Predict for Batch", type='primary'):
-#         response = requests.post("https://Money2277-RetailSalesPredictor.hf.space/v1/productbatch", files={"file": file})
-#         if response.status_code == 200:
-#             result = response.json()
-#             st.header("Batch Prediction Results")
-#             st.write(result)
-#         else:
-#             st.error("Error in API request")
