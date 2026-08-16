@@ -21,6 +21,7 @@ Product_Allocated_Area = st.number_input("Ratio of the allocated display area fo
 Product_Type = st.selectbox("Product Type", ["Fruits and Vegetables", "Snack Foods", "Frozen Foods", "Dairy", "Household",
                                              "Baking Goods", "Canned", "Health and Hygiene", "Meat", "Soft Drinks", "Breads",
                                              "Hard Drinks", "Starchy Foods", "Breakfast", "Seafood", "Others"])
+Store_ID = st.selectbox("Store ID", ["OUT001", "OUT002", "OUT003", "OUT004"])
 Product_MRP = st.number_input("Maximum retail price of the product", min_value=1.0, max_value=10000.0, value=200.0)
 Store_Establishment_Year = st.number_input("Year in which the store was established", min_value=1950, max_value=2026, value=1997)
 Store_Size = st.selectbox("Size of the store depending on square feet", ["High", "Medium", "Low"])
@@ -33,6 +34,7 @@ product_data = pd.DataFrame([{
     'Product_Allocated_Area': Product_Allocated_Area,
     'Product_Type': Product_Type,
     'Product_MRP': Product_MRP,
+    'Store_Id': Store_ID,
     'Store_Establishment_Year': Store_Establishment_Year,
     'Store_Size': Store_Size,
     'Store_Location_City_Type': Store_Location_City_Type,
